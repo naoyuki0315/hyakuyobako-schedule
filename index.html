@@ -6,186 +6,197 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="百葉箱スケジュール">
-  <title>百葉箱・百葉小箱 ライブスケジュール</title>
-  <link rel="icon" href="hyakuyobako-band-logo.png">
-  <link rel="apple-touch-icon" href="hyakuyobako-band-logo.png">
+  <meta name="apple-mobile-web-app-title" content="マイ予定">
+  <title>マイ予定（全部まとめ）</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACOUlEQVR42u3cwQ2EIBRFUSpx58IaLMfyLQILICEsCP9LzkvuesJwVjqZcj5vlXap+BIEtAS0BLQEtICWgJaAloCWgBbQEtAS0BLQEtACWgJaAloCWgJaQEtAS0BLQEtAC2gJaAloCWgJaAEtAS0BLQEtAS2gJaAloCWgBbQvQkBLQC9udM4LtAt2XqBdsPMC7YKdF2iggQbaeYF2wc4LtAt2XqBdsPMCDTTQQDsv0C7YeYF2wc67Oejjuqc2utmfG1XUeYEGGmiggQYaaKCBBhpooIEGGmiggQZa6QIaaKCBFtBAC2igBTTQQAMNNNBAC2igBTTQAhpooIEGGmigBTTQAhpoAQ000EADDTTQAjovaPvngAYaaKANaKANaKANaKCBBhpooIE2oIE2oIE2oIEGGmiggQbagAbagAbagA4A7XfJa/79H2iggQYaaKCBFtBAC2iggQYaaKCBNs+hgTaggTaggTaggQYaaAMaaAMaaAMaaKCBBhpooLvz+tqrb6AFNNBAAw000EADDTTQAhpoAe05tAENNNBAG9BAG9BAG9BAG9BAAw20AQ20AQ20Ae3Vd9rX0kADDTTQQAMNNNBAAw000EADDTTQQAPtObTn0EADDTTQBjTQBjTQBjTQQAMNNNBAG9BAG9BAG9BAAw20AQ20AQ20AQ20AQ000EAb0EAb0EAb0FLWgBbQEtAS0BLQAloCWgJaAloCWkBLQEtAS0BLQAtoCWgJaAloCWgBLQEtAS0BLbV9fTZilxNJEisAAAAASUVORK5CYII=">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACOUlEQVR42u3cwQ2EIBRFUSpx58IaLMfyLQILICEsCP9LzkvuesJwVjqZcj5vlXap+BIEtAS0BLQEtICWgJaAloCWgBbQEtAS0BLQEtACWgJaAloCWgJaQEtAS0BLQEtAC2gJaAloCWgJaAEtAS0BLQEtAS2gJaAloCWgBbQvQkBLQC9udM4LtAt2XqBdsPMC7YKdF2iggQbaeYF2wc4LtAt2XqBdsPMCDTTQQDsv0C7YeYF2wc67Oejjuqc2utmfG1XUeYEGGmiggQYaaKCBBhpooIEGGmiggQZa6QIaaKCBFtBAC2igBTTQQAMNNNBAC2igBTTQAhpooIEGGmigBTTQAhpoAQ000EADDTTQAjovaPvngAYaaKANaKANaKANaKCBBhpooIE2oIE2oIE2oIEGGmiggQbagAbagAbagA4A7XfJa/79H2iggQYaaKCBFtBAC2iggQYaaKCBNs+hgTaggTaggTaggQYaaAMaaAMaaAMaaKCBBhpooLvz+tqrb6AFNNBAAw000EADDTTQAhpoAe05tAENNNBAG9BAG9BAG9BAG9BAAw20AQ20AQ20Ae3Vd9rX0kADDTTQQAMNNNBAAw000EADDTTQQAPtObTn0EADDTTQBjTQBjTQBjTQQAMNNNBAG9BAG9BAG9BAAw20AQ20AQ20AQ20AQ000EAb0EAb0EAb0FLWgBbQEtAS0BLQAloCWgJaAloCWkBLQEtAS0BLQAtoCWgJaAloCWgBLQEtAS0BLbV9fTZilxNJEisAAAAASUVORK5CYII=">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #f1f5f9; color: #1e293b; }
     header { background: #1e293b; color: #fff; padding: 20px 16px 16px; }
     header h1 { margin: 0; font-size: 20px; }
     header p { margin: 6px 0 0; font-size: 12px; color: #cbd5e1; }
-    .logos { display: flex; gap: 12px; margin-top: 14px; justify-content: center; }
-    .logo-block { flex: 1; max-width: 200px; background: #fff; border-radius: 10px; padding: 8px 8px 6px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
-    .logo-block.active { border-color: #2563eb; }
-    .logo-block img { width: 100%; max-width: 160px; height: auto; display: block; margin: 0 auto; }
-    .logo-block span { display: block; font-size: 12px; font-weight: bold; color: #1e293b; margin-top: 2px; }
-    .filters { display: flex; gap: 8px; padding: 14px 16px 0; }
-    .filters button { flex: 1; padding: 10px 0; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; cursor: pointer; }
-    .filters button.active { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: bold; }
     .view-toggle { display: flex; gap: 8px; padding: 14px 16px 0; }
     .view-toggle button { flex: 1; padding: 10px 0; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; cursor: pointer; }
     .view-toggle button.active { background: #1e293b; border-color: #1e293b; color: #fff; font-weight: bold; }
-    main { padding: 14px 16px 32px; max-width: 720px; margin: 0 auto; }
+    .filters { display: flex; gap: 6px; padding: 10px 16px 0; flex-wrap: wrap; }
+    .filters button { padding: 8px 12px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; color: #334155; cursor: pointer; }
+    .filters button.active { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: bold; }
+    .status-line { display: flex; align-items: center; gap: 8px; padding: 10px 16px 0; font-size: 12px; color: #64748b; }
+    .status-line button { padding: 4px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; color: #334155; cursor: pointer; }
+    main { padding: 8px 16px 32px; max-width: 720px; margin: 0 auto; }
     h2 { font-size: 15px; color: #64748b; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; margin: 22px 0 10px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    .card.past { opacity: 0.55; }
     .card .row1 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .card .date { font-size: 17px; font-weight: bold; }
     .card .time { font-size: 14px; color: #475569; }
     .chip { display: inline-block; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 999px; color: #fff; }
-    .chip.百葉箱 { background: #2563eb; }
-    .chip.百葉小箱 { background: #059669; }
     .status { display: inline-block; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 999px; }
     .status.確定 { background: #dcfce7; color: #166534; }
     .status.予定 { background: #fef3c7; color: #92400e; }
     .status.未定 { background: #e2e8f0; color: #475569; }
+    .status.終了 { background: #e2e8f0; color: #64748b; }
+    .status.中止 { background: #fee2e2; color: #991b1b; }
+    .tag { display: inline-block; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; }
     .card .title { font-size: 16px; font-weight: bold; margin: 8px 0 4px; }
     .card .place { font-size: 14px; margin: 2px 0; }
     .card .detail { font-size: 13px; color: #64748b; margin: 4px 0 0; line-height: 1.5; }
     .card .recurring { font-size: 13px; color: #2563eb; margin: 2px 0; }
-    .card .flyer img { width: 100%; height: auto; border-radius: 8px; margin-top: 8px; display: block; }
+    .card .link { font-size: 13px; margin-top: 6px; }
+    .card .link a { color: #2563eb; }
     .empty { color: #94a3b8; font-size: 13px; padding: 8px 0; }
-    .error { color: #b91c1c; font-size: 13px; padding: 8px 0; }
+    .cal-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 0; }
+    .cal-nav button { padding: 8px 14px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; cursor: pointer; }
+    .cal-nav .month-label { font-size: 17px; font-weight: bold; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding-top: 10px; }
+    .cal-dow { text-align: center; font-size: 12px; color: #64748b; font-weight: bold; padding: 4px 0; }
+    .cal-dow.sun { color: #dc2626; }
+    .cal-dow.sat { color: #2563eb; }
+    .cal-day { min-height: 62px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; padding: 4px; cursor: pointer; overflow: hidden; }
+    .cal-day.blank { border-color: transparent; background: transparent; cursor: default; }
+    .cal-day.today { border-color: #2563eb; box-shadow: 0 0 0 1px #2563eb; }
+    .cal-day.selected { background: #eff6ff; border-color: #2563eb; }
+    .cal-day.past { opacity: 0.55; }
+    .cal-day .num { font-size: 13px; font-weight: bold; }
+    .cal-day .num.sun { color: #dc2626; }
+    .cal-day .num.sat { color: #2563eb; }
+    .cal-ev { font-size: 10px; line-height: 1.3; color: #fff; border-radius: 4px; padding: 1px 4px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-more { font-size: 10px; color: #64748b; margin-top: 2px; }
     footer { text-align: center; color: #94a3b8; font-size: 11px; padding-bottom: 24px; }
-    /* カレンダー */
-    .cal-nav { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 10px; }
-    .cal-nav button { padding: 8px 14px; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; cursor: pointer; }
-    .cal-nav .cal-title { font-size: 17px; font-weight: bold; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; background: #e2e8f0; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
-    .cal-head { background: #1e293b; color: #fff; font-size: 12px; font-weight: bold; text-align: center; padding: 8px 0; }
-    .cal-head.sun { color: #fca5a5; }
-    .cal-head.sat { color: #93c5fd; }
-    .cal-cell { background: #fff; min-height: 64px; padding: 4px; font-size: 12px; cursor: pointer; }
-    .cal-cell.other { background: #f8fafc; color: #cbd5e1; }
-    .cal-cell.today { background: #eff6ff; }
-    .cal-cell.selected { outline: 2px solid #2563eb; outline-offset: -2px; }
-    .cal-cell .day { font-weight: bold; font-size: 13px; }
-    .cal-cell.sun .day { color: #dc2626; }
-    .cal-cell.sat .day { color: #2563eb; }
-    .cal-cell.other .day { color: #cbd5e1; }
-    .cal-dot { display: block; font-size: 10px; line-height: 1.3; margin-top: 2px; padding: 1px 3px; border-radius: 3px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cal-dot.百葉箱 { background: #2563eb; }
-    .cal-dot.百葉小箱 { background: #059669; }
-    .cal-detail { margin-top: 16px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>百葉箱・百葉小箱 ライブスケジュール</h1>
-    <p>百葉箱（シカゴブルースバンド）と百葉小箱（シカゴブルーストリオ）のライブスケジュールです。</p>
-    <div class="logos" id="logo-row">
-      <div class="logo-block" data-band="百葉箱">
-        <img src="hyakuyobako-band-logo.png" alt="百葉箱 ロゴ">
-        <span>百葉箱</span>
-      </div>
-      <div class="logo-block" data-band="百葉小箱">
-        <img src="hyakuyobako-trio-logo.png" alt="百葉小箱 ロゴ">
-        <span>百葉小箱</span>
-      </div>
-    </div>
+    <h1>マイ予定（全部まとめ）</h1>
+    <p>バンドライブ・百葉箱・百葉小箱・個人のリマインダーをまとめた個人用スケジュールです。公開しません。</p>
   </header>
 
-  <div class="filters">
-    <button type="button" data-band="両方" class="active">両方</button>
-    <button type="button" data-band="百葉箱">百葉箱</button>
-    <button type="button" data-band="百葉小箱">百葉小箱</button>
+  <div class="view-toggle">
+    <button type="button" data-view="list" class="active">リスト</button>
+    <button type="button" data-view="calendar">カレンダー</button>
   </div>
 
-  <div class="view-toggle">
-    <button type="button" id="view-list" class="active">リスト</button>
-    <button type="button" id="view-cal">カレンダー</button>
+  <div class="filters">
+    <button type="button" data-cat="全部" class="active">全部</button>
+    <button type="button" data-cat="DDM">DDM</button>
+    <button type="button" data-cat="2120">2120</button>
+    <button type="button" data-cat="スズナPA">スズナPA</button>
+    <button type="button" data-cat="百葉箱">百葉箱</button>
+    <button type="button" data-cat="百葉小箱">百葉小箱</button>
+    <button type="button" data-cat="個人">個人</button>
+  </div>
+
+  <div class="status-line">
+    <span id="data-status">読み込み中…</span>
+    <button type="button" id="refresh-btn">更新</button>
   </div>
 
   <main>
     <div id="list-view">
       <h2>日程あり（今日以降）</h2>
-      <div id="dated-list"><p class="empty">読み込み中…</p></div>
-
+      <div id="dated-list"></div>
       <h2>日程未定</h2>
-      <div id="undated-list"><p class="empty">読み込み中…</p></div>
+      <div id="undated-list"></div>
     </div>
 
-    <div id="cal-view" style="display: none;">
+    <div id="calendar-view" style="display:none">
       <div class="cal-nav">
-        <button type="button" id="cal-prev">← 前月</button>
-        <span class="cal-title" id="cal-title"></span>
-        <button type="button" id="cal-next">翌月 →</button>
+        <button type="button" id="cal-prev">‹ 前月</button>
+        <span class="month-label" id="cal-month-label"></span>
+        <button type="button" id="cal-next">翌月 ›</button>
       </div>
       <div class="cal-grid" id="cal-grid"></div>
-      <div class="cal-detail" id="cal-detail"></div>
-      <h2>日程未定</h2>
-      <div id="cal-undated-list"><p class="empty">読み込み中…</p></div>
+      <h2 id="selected-label">選択した日の予定</h2>
+      <div id="selected-day"></div>
     </div>
   </main>
 
-  <footer>百葉箱・百葉小箱 ライブスケジュール</footer>
+  <footer>マイ予定（全部まとめ）・個人用</footer>
 
   <script>
     // ============================================================
-    // スプレッドシート「🗓️百葉箱・百葉小箱 活動予定」の公開CSVから読む。
-    // 列：日付,バンド名,会場名,エリア,営業形態,時間帯,備考,状態,会場URL,フライヤー画像パス,種別
-    // 種別が「ライブ」「オープンマイク」のものだけ表示し、「スタジオ」は表示しない。
-    // 日付が YYYY-MM-DD のものは「日程あり」、それ以外（「毎月1日」「日程未定」など）は
-    // 「日程未定」に表示する。「毎月1日」は繰り返しのオープンマイクとして表示する。
-    // リストは今日以降のみ表示する。
+    // バンドライブのデータ元：Googleスプレッドシートの公開CSV
+    //   ・「🗓️全部まとめ 活動予定」（タブ「全部まとめ」。DDM／2120／スズナPA／百葉箱／百葉小箱）
+    //   ・「🗓️個人・未公開 活動予定」（タブ「個人・未公開」。未公開の予定。個人用アプリだけが読む）
+    // 起動時に両方をfetchして最新を表示。シートが未公開などで失敗したら
+    // 下の SNAPSHOT＋EMBEDDED を表示する。
+    // 個人シートの行はカテゴリ「個人」・「未公開」タグ付きで表示する。
+    // 個人のリマインダーは個人・未公開シート（シート③）で管理。種別「リマインダー」で入れる。
     // ============================================================
-    var CSV_URL = "https://docs.google.com/spreadsheets/d/1cmPMxNFp9whnBQFzroxYqZrIlXWrRTkB0zy97N4_0CU/export?format=csv&gid=1963749920";
-    var LOAD_ERROR = "シートを読み込めませんでした";
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/1rBKdnTae-3Coa2OL5KEPDqo3erR2i60pCUibV_XouNk/export?format=csv&gid=337766600";
+    const PERSONAL_CSV_URL = "https://docs.google.com/spreadsheets/d/1blNvek-bkMTNTz19gPvqw8nO4sJ9W5_wLhUTjUrvATI/export?format=csv&gid=0";
 
-    // CSVから読み込んだ予定一覧（埋め込みデータはなし）
-    var EVENTS = [];
-    var loadFailed = false;
+    const CATEGORIES = {
+      "DDM": { label: "DDM", color: "#7c3aed" },
+      "2120": { label: "2120", color: "#d97706" },
+      "スズナPA": { label: "スズナPA", color: "#0891b2" },
+      "百葉箱": { label: "百葉箱", color: "#2563eb" },
+      "百葉小箱": { label: "百葉小箱", color: "#059669" },
+      "個人": { label: "個人", color: "#64748b" }
+    };
 
-    var WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
-    var currentFilter = "両方";
-    var currentView = "list";
-    var calYear, calMonth, selectedDate;
+    // イベントの項目：
+    //   category: "DDM" / "2120" / "スズナPA" / "百葉箱" / "百葉小箱" / "個人"
+    //   band: 表示用のバンド名（例："DROP DOWN MAMA"）
+    //   date: "YYYY-MM-DD"（未定なら null）
+    //   start_time: スタート時間 "HH:MM"（未定なら ""）
+    //   time_label: 時間の表示を上書きしたいとき（例："19:30〜21:30"、"13:00スタート"、"20:00ごろ"）
+    //   title: 予定の名前
+    //   place: 会場・場所
+    //   detail: 補足
+    //   status: "確定" / "予定" / "未定" / "中止"
+    //   url: 会場URL（なければ ""）
+    //   recurring: "monthly-1st" なら毎月1日に繰り返し（カレンダーで展開、リストでは1件で表示）
+    //   recurringLabel: 繰り返しの表示（例："毎月1日（次回未定）"）
+    //   recurringFrom: 繰り返しの開始月 "YYYY-MM"
+    //   notInSheet: true ならシート未掲載（シートに載ったら重複を避けて外す。「シート未掲載」タグも表示）
+    //   dedup: true ならシートに同じ日・同じカテゴリの行があれば外す（タグは表示しない）
 
-    // HTMLエスケープ
+    // --- スナップショット：2027年のバンドライブ（2026-12-26に旧シートから取得）。
+    // 全部まとめシートが未公開などで読めないときのフォールバック用。 ---
+    const SNAPSHOT = [
+      { category: "2120", band: "2120 BLUES BAND", date: "2027-01-16", start_time: "", time_label: "", title: "Mスタジオ", place: "", detail: "ピアノ：ユズ", status: "確定", url: "", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false },
+      { category: "2120", band: "2120 BLUES BAND", date: "2027-01-17", start_time: "", time_label: "", title: "kt.Bears", place: "神奈川県横浜市・ミュージックバー", detail: "ピアノ：ユズ（昼・午後）", status: "確定", url: "https://kt-bears.webnode.jp/", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false },
+      { category: "2120", band: "2120 BLUES BAND", date: "2027-01-24", start_time: "", time_label: "", title: "横浜ブルースサミットVol.3", place: "kt.Bears・神奈川県横浜市・ミュージックバー", detail: "ベース：ハルさん　ピアノ：ユズ（昼・午後）", status: "確定", url: "https://kt-bears.webnode.jp/", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false },
+      { category: "2120", band: "2120 BLUES BAND", date: "2027-01-30", start_time: "", time_label: "", title: "学芸大学メイプルハウス", place: "東京都目黒区・ライブハウス", detail: "ピアノ：ユズ（午後・夕方）", status: "確定", url: "https://www.studionoah.jp/book/livehouse/tokyo/maplehouse.html", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false },
+      { category: "2120", band: "2120 BLUES BAND", date: "2027-02-06", start_time: "", time_label: "", title: "本牧ゴールデンカップ", place: "神奈川県横浜市", detail: "ピアノ：ユズ（午後・夕方）", status: "確定", url: "https://goldencup.honmoku.net/", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false },
+      { category: "2120", band: "2120 BLUES BAND", date: "2027-02-11", start_time: "", time_label: "", title: "y's SOUND BASE", place: "神奈川県厚木市・ライブハウス", detail: "ピアノ：ユズ（午後・夕方）", status: "確定", url: "https://www.ys-sb-sound.com/", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false },
+      { category: "DDM", band: "DROP DOWN MAMA", date: "2027-03-21", start_time: "", time_label: "", title: "山手インバーハウス", place: "神奈川県横浜市", detail: "ヨッシーお休み　ピアノ：ユズ（昼・午後）", status: "確定", url: "", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false },
+      { category: "2120", band: "2120 BLUES BAND", date: "2027-03-28", start_time: "", time_label: "", title: "本牧ゴールデンカップ", place: "神奈川県横浜市", detail: "ピアノ：ユズ（午後・夕方）", status: "確定", url: "https://goldencup.honmoku.net/", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false },
+      { category: "2120", band: "2120 BLUES BAND", date: "2027-04-04", start_time: "", time_label: "", title: "kt.Bears", place: "神奈川県横浜市・ミュージックバー", detail: "ピアノ：ユズ（昼・午後）", status: "確定", url: "https://kt-bears.webnode.jp/", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false }
+    ];
+
+    // --- 埋め込みの予定：百葉箱・百葉小箱・個人・シート未掲載のバンドライブ ---
+    const EMBEDDED = [
+      // シート未掲載のバンドライブ（シートに載ったら同じ日・同じカテゴリの行と重複しないよう外す）
+      { category: "DDM", band: "DROP DOWN MAMA", date: "2027-05-29", start_time: "13:00", time_label: "13:00スタート", title: "わがままライブ", place: "音楽酒場 酒楽（習志野市谷津5-5-3 ステージエイトB1F）", detail: "12:00開場・18:00終了・持ち時間30分（転換込み）。返答はグミさんが29日に。", status: "予定", url: "", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: true },
+      { category: "DDM", band: "DROP DOWN MAMA", date: "2027-05-30", start_time: "13:00", time_label: "13:00スタート", title: "わがままライブ", place: "音楽酒場 酒楽（習志野市谷津5-5-3 ステージエイトB1F）", detail: "12:00開場・18:00終了・持ち時間30分（転換込み）。", status: "予定", url: "", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: true },
+      // 百葉箱（シートに同じ日・同じカテゴリの行が載ったらそちらを優先）
+      { category: "百葉箱", band: "百葉箱", date: "2027-02-15", start_time: "19:30", time_label: "19:30〜21:30", title: "試しスタジオ", place: "クラウドナイン横浜北口店 Gst（15帖）", detail: "Gst（15帖）¥6,380＋エレピ（YAMAHA CP40）¥660＝¥7,040 予約済み 予約番号40-17981-202702151930-8667c7。キャンセルは2/8まで無料。", status: "確定", url: "", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false, dedup: true },
+      { category: "百葉箱", band: "百葉箱", date: null, start_time: "", time_label: "", title: "単発ライブ", place: "", detail: "", status: "未定", url: "", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false },
+      // 百葉小箱（シートに同じ日・同じカテゴリの行が載ったらそちらを優先）
+      { category: "百葉小箱", band: "百葉小箱", date: "2027-01-08", start_time: "19:30", time_label: "19:30〜21:30", title: "スタジオ", place: "クラウドナイン横浜北口店 Hst（11帖）", detail: "¥5,500（税込）。予約済み。", status: "確定", url: "", recurring: "", recurringLabel: "", recurringFrom: "", notInSheet: false, dedup: true },
+      { category: "百葉小箱", band: "百葉小箱", date: null, start_time: "", time_label: "", title: "オープンマイク", place: "ブルースギターフォーエバー（元町）", detail: "無料、2〜3曲", status: "未定", url: "", recurring: "monthly-1st", recurringLabel: "毎月1日（次回未定）", recurringFrom: "2027-02", notInSheet: false, dedup: true }
+      // 個人のリマインダーは個人・未公開シート（シート③）で管理。EMBEDDED には入れない。
+    ];
+
+    // --- 状態 ---
+    let bandLives = [];
+    let currentFilter = "全部";
+    let currentView = "list";
+    let calYear, calMonth, selectedDate;
+
+    const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+
     function escapeHtml(str) {
       if (!str) return "";
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
-    // CSVをパースする（ダブルクォート囲み・中のカンマ・改行に対応）
-    function parseCsv(text) {
-      var rows = [];
-      var row = [];
-      var field = "";
-      var inQuotes = false;
-      for (var i = 0; i < text.length; i++) {
-        var c = text[i];
-        if (inQuotes) {
-          if (c === '"') {
-            if (text[i + 1] === '"') { field += '"'; i++; }
-            else { inQuotes = false; }
-          } else {
-            field += c;
-          }
-        } else if (c === '"') {
-          inQuotes = true;
-        } else if (c === ",") {
-          row.push(field); field = "";
-        } else if (c === "\r") {
-          // CRLFの \r は無視（\n で行を区切る）
-        } else if (c === "\n") {
-          row.push(field); field = "";
-          rows.push(row); row = [];
-        } else {
-          field += c;
-        }
-      }
-      if (field !== "" || row.length > 0) { row.push(field); rows.push(row); }
-      // 空行を除く
-      return rows.filter(function (r) {
-        return r.some(function (v) { return v.trim() !== ""; });
-      });
-    }
-
     // "2027-01-08" → "2027年1月8日（金）"
     function formatDate(iso) {
-      var d = new Date(iso + "T00:00:00");
+      const d = new Date(iso + "T00:00:00");
       return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + WEEKDAYS[d.getDay()] + "）";
     }
 
@@ -193,323 +204,385 @@
       return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     }
 
-    // 今日より前の日付かどうか
     function isPast(iso) {
-      var today = new Date();
+      const today = new Date();
       today.setHours(0, 0, 0, 0);
       return new Date(iso + "T00:00:00") < today;
     }
 
-    // 時間帯からスタート時間だけ取り出す。
-    // "19:30〜21:30" → "19:30"、"時間未定" や空欄 → ""（表示は「時間未定」）
-    function startTimeOf(slot) {
-      var s = (slot || "").trim();
-      if (!s || s === "時間未定") return "";
-      var m = s.match(/^(\d{1,2}:\d{2})/);
-      return m ? m[1] : s;
+    function setStatus(text) {
+      document.getElementById("data-status").textContent = text;
     }
 
-    // CSVの1行をアプリ用の予定に変換する。表示対象外なら null。
-    function rowToEvent(cols) {
-      // 日付,バンド名,会場名,エリア,営業形態,時間帯,備考,状態,会場URL,フライヤー画像パス,種別
-      var dateRaw = (cols[0] || "").trim();
-      var band = (cols[1] || "").trim();
-      var place = (cols[2] || "").trim();
-      var area = (cols[3] || "").trim();
-      var kind = (cols[4] || "").trim();
-      var slot = (cols[5] || "").trim();
-      var note = (cols[6] || "").trim();
-      var status = (cols[7] || "").trim() || "未定";
-      var placeUrl = (cols[8] || "").trim();
-      var flyer = (cols[9] || "").trim();
-      var type = (cols[10] || "").trim();
+    // --- CSVの読み込み ---
+    // クォート付きフィールドに対応した小さなCSVパーサ
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') {
+            if (text[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else field += c;
+        } else {
+          if (c === '"') inQuotes = true;
+          else if (c === ",") { row.push(field); field = ""; }
+          else if (c === "\n" || c === "\r") {
+            if (c === "\r" && text[i + 1] === "\n") i++;
+            row.push(field); field = "";
+            rows.push(row); row = [];
+          } else field += c;
+        }
+      }
+      if (field !== "" || row.length) { row.push(field); rows.push(row); }
+      return rows;
+    }
 
-      // 種別が「ライブ」「オープンマイク」のものだけ表示。「スタジオ」は表示しない。
-      if (type !== "ライブ" && type !== "オープンマイク") return null;
-      if (band !== "百葉箱" && band !== "百葉小箱") return null;
+    function bandToCategory(band) {
+      if (!band) return "";
+      if (band.indexOf("百葉小箱") >= 0) return "百葉小箱";
+      if (band.indexOf("百葉箱") >= 0) return "百葉箱";
+      if (band.indexOf("2120") >= 0) return "2120";
+      if (band.indexOf("DROP DOWN") >= 0 || band === "DDM") return "DDM";
+      if (band.indexOf("スズナPA") >= 0) return "スズナPA";
+      return band;
+    }
 
-      // 日付が YYYY-MM-DD のものだけ日程あり。それ以外は日程未定。
-      var dated = /^\d{4}-\d{2}-\d{2}$/.test(dateRaw);
-      var date = dated ? dateRaw : null;
+    // 全部まとめシート／個人・未公開シートの1行
+    // （日付,バンド名,会場名,エリア,営業形態,時間帯,備考,状態,会場URL,フライヤー画像パス,種別）→ イベント
+    // 日付は "2027/01/16" / "2027-01-08" / "毎月1日" / "日程未定" など。
+    // isPersonal が true なら個人・未公開シートの行：カテゴリは「個人」、未公開タグ付き。
+    function sheetRowToEvent(cols, isPersonal) {
+      const dateRaw = (cols[0] || "").trim();
+      const band = (cols[1] || "").trim();
+      const venue = (cols[2] || "").trim();
+      const area = (cols[3] || "").trim();
+      const form = (cols[4] || "").trim();
+      const timeRange = (cols[5] || "").trim();
+      const note = (cols[6] || "").trim();
+      const statusRaw = (cols[7] || "").trim();
+      const url = (cols[8] || "").trim();
+      const kind = (cols[10] || "").trim(); // 種別：「ライブ」「スタジオ」「オープンマイク」
+      if (!band && !venue) return null;
 
-      // 「毎月1日」は繰り返しのオープンマイクとして表示する。
-      var recurring = dateRaw === "毎月1日" ? "毎月1日" : "";
+      let date = null;
+      let recurring = "", recurringLabel = "", recurringFrom = "";
+      const m = dateRaw.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+      if (m) {
+        date = m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
+      } else if (dateRaw.indexOf("毎月1日") >= 0) {
+        const now = new Date();
+        recurring = "monthly-1st";
+        recurringLabel = "毎月1日";
+        recurringFrom = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2);
+      }
+      // それ以外の文字列（「日程未定」など）は date=null のまま＝日程未定として表示
 
-      // タイトル：オープンマイクは営業形態、ライブは備考（単発ライブなど）。
-      var title = type === "オープンマイク" ? (kind || "オープンマイク") : (note || kind || "ライブ");
-      // ライブで備考をタイトルに使った場合、詳細には備考を重ねない。
-      var detail = type === "ライブ" ? "" : note;
-      if (area) detail = detail ? detail + "（" + area + "）" : area;
+      const category = bandToCategory(band);
+      const tm = timeRange.match(/(\d{1,2}):(\d{2})/);
+      const start_time = tm ? tm[1] + ":" + tm[2] : "";
+      const time_label = timeRange.indexOf("〜") >= 0 ? timeRange : "";
 
-      // 会場名が「未定」の場合は会場なしとして扱う。
-      if (place === "未定") place = "";
+      let title, place;
+      if (kind === "リマインダー") {
+        // 個人のリマインダーは営業形態をタイトルに、会場を場所に
+        title = form || note || "リマインダー";
+        place = venue;
+      } else if (kind && kind !== "ライブ") {
+        // スタジオ／オープンマイクは種別をタイトルに、会場を場所に
+        title = kind;
+        place = venue;
+      } else {
+        // 会場が「未定」または空ならバンド名をタイトルに、場所は「会場未定」
+        title = venue && venue !== "未定" ? venue : band;
+        place = venue === "未定" ? "会場未定" : area;
+        if (note.indexOf("ブルースサミット") >= 0) {
+          title = "横浜ブルースサミットVol.3";
+          place = venue + (place ? "・" + place : "");
+        }
+      }
+      if (kind !== "リマインダー" && form && form !== "ライブ") place = place ? place + "・" + form : form;
 
-      return {
-        band: band,
-        date: date,
-        start_time: startTimeOf(slot),
-        title: title,
-        place: place,
-        placeUrl: placeUrl,
-        flyer: flyer,
-        detail: detail,
-        status: status,
-        recurring: recurring
+      let detail = note;
+      if (!start_time && timeRange) detail = detail ? detail + "（" + timeRange + "）" : timeRange;
+
+      let status;
+      if (statusRaw.indexOf("中止") >= 0) status = "中止";
+      else if (statusRaw.indexOf("予定") >= 0) status = "予定";
+      else if (statusRaw.indexOf("未定") >= 0) status = "未定";
+      else if (statusRaw.indexOf("確定") >= 0) status = "確定";
+      else status = date ? "確定" : "未定";
+
+      return { category: category, band: band, date: date, start_time: start_time, time_label: time_label, title: title, place: place, detail: detail, status: status, url: url, recurring: recurring, recurringLabel: recurringLabel, recurringFrom: recurringFrom, notInSheet: false, unlisted: !!isPersonal };
+    }
+
+    function parseSheet(text, isPersonal) {
+      const rows = parseCSV(text);
+      const events = [];
+      for (let i = 1; i < rows.length; i++) {
+        const ev = sheetRowToEvent(rows[i], isPersonal);
+        if (ev) events.push(ev);
+      }
+      return events;
+    }
+
+    function loadSheet() {
+      setStatus("シートから読み込み中…");
+      // 10秒たっても終わらなければ、強制的に「保存済みを表示中」に戻す（fetchがハングしても止まらないように）
+      var loadSheetDone = false;
+      setTimeout(function () {
+        if (!loadSheetDone) {
+          loadSheetDone = true;
+          setStatus("保存済みの予定を表示中（シートに接続できませんでした）");
+        }
+      }, 10000);
+      try {
+        if (typeof fetch !== "function") throw new Error("no fetch");
+      } catch (e) {
+        if (!loadSheetDone) {
+          loadSheetDone = true;
+          setStatus("保存済みの予定を表示中（シートに接続できませんでした）");
+        }
+        return;
+      }
+      const timeout = new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error("timeout")); }, 8000);
+      });
+      const fetchText = function (url) {
+        return fetch(url).then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.text();
+        });
       };
+      Promise.race([
+        Promise.all([
+          fetchText(CSV_URL).then(function (t) { return parseSheet(t, false); }),
+          // 個人・未公開シートは読めなくても全体は失敗させない（空配列にする）
+          fetchText(PERSONAL_CSV_URL).then(function (t) { return parseSheet(t, true); }).catch(function () { return []; })
+        ]),
+        timeout
+      ]).then(function (results) {
+        if (loadSheetDone) return;
+        loadSheetDone = true;
+        const parsed = results[0].concat(results[1]);
+        if (!parsed.length) throw new Error("empty");
+        bandLives = parsed;
+        setStatus("シートから最新を取得（バンドライブ " + bandLives.length + "件）");
+        renderAll();
+      }).catch(function () {
+        if (loadSheetDone) return;
+        loadSheetDone = true;
+        // スナップショットは既に表示済みなので、ここでは状態表示だけ変える
+        setStatus("保存済みの予定を表示中（シートに接続できませんでした）");
+        renderAll();
+      });
     }
 
-    // 1件分のカードHTML
+    // --- イベントの合成 ---
+    function allEvents() {
+      const out = bandLives.slice();
+      EMBEDDED.forEach(function (ev) {
+        if (ev.notInSheet || ev.dedup) {
+          if (ev.date) {
+            const dup = out.some(function (e) { return e.date === ev.date && e.category === ev.category; });
+            if (dup) return;
+          }
+          if (ev.recurring === "monthly-1st") {
+            const dup = out.some(function (e) { return e.recurring === "monthly-1st" && e.category === ev.category; });
+            if (dup) return;
+          }
+        }
+        out.push(ev);
+      });
+      return out;
+    }
+
+    function filteredEvents() {
+      const all = allEvents();
+      if (currentFilter === "全部") return all;
+      return all.filter(function (ev) { return ev.category === currentFilter; });
+    }
+
+    // 指定日のイベント（毎月1日の繰り返しも展開する）
+    function eventsForDate(iso, list) {
+      const out = list.filter(function (ev) { return ev.date === iso; });
+      list.forEach(function (ev) {
+        if (ev.recurring === "monthly-1st" && iso.slice(8, 10) === "01") {
+          if (iso.slice(0, 7) >= (ev.recurringFrom || "2027-02")) {
+            const copy = Object.assign({}, ev, { date: iso });
+            out.push(copy);
+          }
+        }
+      });
+      return out;
+    }
+
+    // --- カード表示 ---
     function cardHtml(ev) {
-      var html = '<div class="card">';
+      const past = ev.date ? isPast(ev.date) : false;
+      let statusLabel = ev.status;
+      if (ev.status === "中止") statusLabel = "中止";
+      else if (past) statusLabel = "終了";
+      const meta = CATEGORIES[ev.category] || { label: ev.category, color: "#64748b" };
+      let html = '<div class="card' + (past ? " past" : "") + '">';
       html += '<div class="row1">';
-      if (ev.date) {
+      if (ev.recurring === "monthly-1st") {
+        html += '<span class="date">毎月1日</span>';
+      } else if (ev.date) {
         html += '<span class="date">' + escapeHtml(formatDate(ev.date)) + "</span>";
       } else {
         html += '<span class="date">日程未定</span>';
       }
-      // 時間はスタート時間で表示。未定なら「時間未定」
-      if (ev.start_time) {
-        html += '<span class="time">スタート ' + escapeHtml(ev.start_time) + "</span>";
-      } else {
-        html += '<span class="time">時間未定</span>';
-      }
-      html += '<span class="chip ' + escapeHtml(ev.band) + '">' + escapeHtml(ev.band) + "</span>";
-      html += '<span class="status ' + escapeHtml(ev.status) + '">' + escapeHtml(ev.status) + "</span>";
+      let timeText = "時間未定";
+      if (ev.time_label) timeText = ev.time_label;
+      else if (ev.start_time) timeText = "スタート " + ev.start_time;
+      html += '<span class="time">' + escapeHtml(timeText) + "</span>";
+      html += '<span class="chip" style="background:' + meta.color + '">' + escapeHtml(meta.label) + "</span>";
+      html += '<span class="status ' + escapeHtml(statusLabel) + '">' + escapeHtml(statusLabel) + "</span>";
+      if (ev.unlisted) html += '<span class="tag">未公開</span>';
+      if (ev.notInSheet) html += '<span class="tag">シート未掲載</span>';
       html += "</div>";
       html += '<div class="title">' + escapeHtml(ev.title) + "</div>";
-      if (ev.recurring) html += '<div class="recurring">📅 ' + escapeHtml(ev.recurring) + "</div>";
-      if (ev.place) {
-        if (ev.placeUrl) {
-          html += '<div class="place">📍 <a href="' + escapeHtml(ev.placeUrl) + '" target="_blank" rel="noopener">' + escapeHtml(ev.place) + "</a></div>";
-        } else {
-          html += '<div class="place">📍 ' + escapeHtml(ev.place) + "</div>";
-        }
-      }
+      if (ev.recurringLabel) html += '<div class="recurring">📅 ' + escapeHtml(ev.recurringLabel) + "</div>";
+      if (ev.place) html += '<div class="place">📍 ' + escapeHtml(ev.place) + "</div>";
       if (ev.detail) html += '<div class="detail">' + escapeHtml(ev.detail) + "</div>";
-      if (ev.flyer) html += '<div class="flyer"><img src="' + escapeHtml(ev.flyer) + '" alt="フライヤー"></div>';
+      if (ev.url) html += '<div class="link"><a href="' + escapeHtml(ev.url) + '" target="_blank" rel="noopener">会場サイト ↗</a></div>';
       html += "</div>";
       return html;
     }
 
-    // フィルタに合うものだけを返す（"両方" は全バンド）
-    function filtered() {
-      if (currentFilter === "両方") return EVENTS.slice();
-      return EVENTS.filter(function (ev) { return ev.band === currentFilter; });
-    }
-
-    // 今日以降のものだけ
-    function upcoming(list) {
-      return list.filter(function (ev) { return !ev.date || !isPast(ev.date); });
-    }
-
     function renderList() {
-      if (loadFailed) {
-        document.getElementById("dated-list").innerHTML = '<p class="error">' + escapeHtml(LOAD_ERROR) + "</p>";
-        document.getElementById("undated-list").innerHTML = '<p class="error">' + escapeHtml(LOAD_ERROR) + "</p>";
-        return;
-      }
-      var list = upcoming(filtered());
-      var dated = list.filter(function (ev) { return ev.date; })
+      const list = filteredEvents();
+      const todayISO = toISO(new Date());
+      const dated = list.filter(function (ev) { return ev.date && ev.date >= todayISO; })
         .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-      var undated = list.filter(function (ev) { return !ev.date; });
-
+      const undated = list.filter(function (ev) { return !ev.date; });
       document.getElementById("dated-list").innerHTML =
         dated.length ? dated.map(cardHtml).join("") : '<p class="empty">予定はありません。</p>';
       document.getElementById("undated-list").innerHTML =
         undated.length ? undated.map(cardHtml).join("") : '<p class="empty">予定はありません。</p>';
     }
 
+    // --- カレンダー表示 ---
     function renderCalendar() {
-      var grid = document.getElementById("cal-grid");
-      var title = document.getElementById("cal-title");
-      var today = new Date();
-      today.setHours(0, 0, 0, 0);
-      if (calYear === undefined) {
-        calYear = today.getFullYear();
-        calMonth = today.getMonth();
-      }
-      title.textContent = calYear + "年" + (calMonth + 1) + "月";
-
-      var list = filtered();
-      // 日付ごとの予定
-      var byDate = {};
-      list.forEach(function (ev) {
-        if (!ev.date) return;
-        if (!byDate[ev.date]) byDate[ev.date] = [];
-        byDate[ev.date].push(ev);
+      document.getElementById("cal-month-label").textContent =
+        calYear + "年" + (calMonth + 1) + "月";
+      const list = filteredEvents();
+      const firstDow = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayISO = toISO(new Date());
+      let html = "";
+      ["日", "月", "火", "水", "木", "金", "土"].forEach(function (d, i) {
+        html += '<div class="cal-dow' + (i === 0 ? " sun" : i === 6 ? " sat" : "") + '">' + d + "</div>";
       });
-
-      var html = "";
-      WEEKDAYS.forEach(function (w, i) {
-        var cls = i === 0 ? " sun" : i === 6 ? " sat" : "";
-        html += '<div class="cal-head' + cls + '">' + w + "</div>";
-      });
-
-      var first = new Date(calYear, calMonth, 1);
-      var startDay = first.getDay();
-      var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      var prevDays = new Date(calYear, calMonth, 0).getDate();
-      var totalCells = Math.ceil((startDay + daysInMonth) / 7) * 7;
-
-      for (var i = 0; i < totalCells; i++) {
-        var dayNum, dateObj, isOther;
-        if (i < startDay) {
-          dayNum = prevDays - startDay + 1 + i;
-          dateObj = new Date(calYear, calMonth - 1, dayNum);
-          isOther = true;
-        } else if (i < startDay + daysInMonth) {
-          dayNum = i - startDay + 1;
-          dateObj = new Date(calYear, calMonth, dayNum);
-          isOther = false;
-        } else {
-          dayNum = i - startDay - daysInMonth + 1;
-          dateObj = new Date(calYear, calMonth + 1, dayNum);
-          isOther = true;
-        }
-        var iso = toISO(dateObj);
-        var isToday = dateObj.getTime() === today.getTime();
-        var isSelected = selectedDate === iso;
-        var dow = dateObj.getDay();
-        var cls = "cal-cell";
-        if (isOther) cls += " other";
-        if (isToday) cls += " today";
-        if (isSelected) cls += " selected";
-        if (dow === 0) cls += " sun";
-        if (dow === 6) cls += " sat";
+      for (let i = 0; i < firstDow; i++) html += '<div class="cal-day blank"></div>';
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = calYear + "-" + ("0" + (calMonth + 1)).slice(-2) + "-" + ("0" + day).slice(-2);
+        const dayEvents = eventsForDate(iso, list);
+        const dow = new Date(calYear, calMonth, day).getDay();
+        let cls = "cal-day";
+        if (iso === todayISO) cls += " today";
+        if (iso === selectedDate) cls += " selected";
+        if (iso < todayISO) cls += " past";
         html += '<div class="' + cls + '" data-date="' + iso + '">';
-        html += '<span class="day">' + dayNum + "</span>";
-        var evs = byDate[iso] || [];
-        evs.forEach(function (ev) {
-          html += '<span class="cal-dot ' + escapeHtml(ev.band) + '">' + escapeHtml(ev.band) + " " + escapeHtml(ev.title) + "</span>";
+        html += '<div class="num' + (dow === 0 ? " sun" : dow === 6 ? " sat" : "") + '">' + day + "</div>";
+        dayEvents.slice(0, 2).forEach(function (ev) {
+          const meta = CATEGORIES[ev.category] || { color: "#64748b" };
+          html += '<div class="cal-ev" style="background:' + meta.color + '">' + escapeHtml(ev.title) + "</div>";
         });
+        if (dayEvents.length > 2) html += '<div class="cal-more">+' + (dayEvents.length - 2) + "件</div>";
         html += "</div>";
       }
-      grid.innerHTML = html;
-
-      // セルのタップで詳細表示
-      grid.querySelectorAll(".cal-cell").forEach(function (cell) {
+      document.getElementById("cal-grid").innerHTML = html;
+      document.querySelectorAll(".cal-day[data-date]").forEach(function (cell) {
         cell.addEventListener("click", function () {
           selectedDate = cell.getAttribute("data-date");
           renderCalendar();
-          renderCalDetail();
         });
       });
-
-      // 日程未定
-      var undated = list.filter(function (ev) { return !ev.date; });
-      var undatedEl = document.getElementById("cal-undated-list");
-      if (loadFailed) {
-        undatedEl.innerHTML = '<p class="error">' + escapeHtml(LOAD_ERROR) + "</p>";
-      } else {
-        undatedEl.innerHTML = undated.length ? undated.map(cardHtml).join("") : '<p class="empty">予定はありません。</p>';
-      }
+      renderSelectedDay();
     }
 
-    function renderCalDetail() {
-      var detail = document.getElementById("cal-detail");
+    function renderSelectedDay() {
+      const list = filteredEvents();
+      const label = document.getElementById("selected-label");
+      const box = document.getElementById("selected-day");
       if (!selectedDate) {
-        detail.innerHTML = "";
+        label.textContent = "選択した日の予定";
+        box.innerHTML = '<p class="empty">日を選択してください。</p>';
         return;
       }
-      var list = filtered().filter(function (ev) { return ev.date === selectedDate; });
-      if (!list.length) {
-        detail.innerHTML = "";
-        return;
-      }
-      detail.innerHTML = "<h2>" + escapeHtml(formatDate(selectedDate)) + "</h2>" + list.map(cardHtml).join("");
+      label.textContent = formatDate(selectedDate) + "の予定";
+      const evs = eventsForDate(selectedDate, list);
+      box.innerHTML = evs.length ? evs.map(cardHtml).join("") : '<p class="empty">この日は予定はありません。</p>';
     }
 
-    function render() {
-      updateLogos();
+    function renderAll() {
       if (currentView === "list") {
         document.getElementById("list-view").style.display = "";
-        document.getElementById("cal-view").style.display = "none";
+        document.getElementById("calendar-view").style.display = "none";
         renderList();
       } else {
         document.getElementById("list-view").style.display = "none";
-        document.getElementById("cal-view").style.display = "";
+        document.getElementById("calendar-view").style.display = "";
         renderCalendar();
-        renderCalDetail();
       }
     }
 
-    // ヘッダーのロゴ表示（"両方" は両方表示、単独選択はそのバンドだけ強調）
-    function updateLogos() {
-      document.querySelectorAll(".logo-block").forEach(function (el) {
-        var band = el.getAttribute("data-band");
-        el.classList.toggle("active", currentFilter === band);
-      });
-    }
-
-    // ロゴをタップしてバンド切り替え
-    document.querySelectorAll(".logo-block").forEach(function (el) {
-      el.addEventListener("click", function () {
-        var band = el.getAttribute("data-band");
-        // すでにそのバンドだけ表示中なら「両方」に戻す
-        currentFilter = (currentFilter === band) ? "両方" : band;
-        document.querySelectorAll(".filters button").forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-band") === currentFilter);
+    // --- 切り替え ---
+    document.querySelectorAll(".view-toggle button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentView = btn.getAttribute("data-view");
+        document.querySelectorAll(".view-toggle button").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
         });
-        render();
+        renderAll();
       });
     });
 
-    // バンド切り替えボタン
     document.querySelectorAll(".filters button").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        currentFilter = btn.getAttribute("data-band");
+        currentFilter = btn.getAttribute("data-cat");
         document.querySelectorAll(".filters button").forEach(function (b) {
           b.classList.toggle("active", b === btn);
         });
-        render();
+        renderAll();
       });
     });
 
-    // 表示切り替え
-    document.getElementById("view-list").addEventListener("click", function () {
-      currentView = "list";
-      document.getElementById("view-list").classList.add("active");
-      document.getElementById("view-cal").classList.remove("active");
-      render();
-    });
-    document.getElementById("view-cal").addEventListener("click", function () {
-      currentView = "cal";
-      document.getElementById("view-cal").classList.add("active");
-      document.getElementById("view-list").classList.remove("active");
-      render();
-    });
-
-    // カレンダー月移動
     document.getElementById("cal-prev").addEventListener("click", function () {
       calMonth--;
       if (calMonth < 0) { calMonth = 11; calYear--; }
+      selectedDate = calYear + "-" + ("0" + (calMonth + 1)).slice(-2) + "-01";
       renderCalendar();
     });
+
     document.getElementById("cal-next").addEventListener("click", function () {
       calMonth++;
       if (calMonth > 11) { calMonth = 0; calYear++; }
+      selectedDate = calYear + "-" + ("0" + (calMonth + 1)).slice(-2) + "-01";
       renderCalendar();
     });
 
-    // 公開CSVを読み込んで表示する
-    fetch(CSV_URL)
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.text();
-      })
-      .then(function (text) {
-        var rows = parseCsv(text);
-        // 1行目はヘッダーなので除く
-        var dataRows = rows.slice(1);
-        EVENTS = dataRows.map(rowToEvent).filter(function (ev) { return ev !== null; });
-        render();
-      })
-      .catch(function () {
-        loadFailed = true;
-        render();
-      });
+    document.getElementById("refresh-btn").addEventListener("click", function () {
+      loadSheet();
+    });
 
-    render();
+    // --- 初期化 ---
+    // まずスナップショットで即表示（シートが読めなくても「読み込み中」で止まらない）。
+    // その後、裏でシートを読みに行って、読めたら最新に差し替える。
+    (function init() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      selectedDate = toISO(now);
+      bandLives = SNAPSHOT.slice();
+      setStatus("保存済みの予定を表示中");
+      renderAll();
+      loadSheet();
+    })();
   </script>
 </body>
 </html>
